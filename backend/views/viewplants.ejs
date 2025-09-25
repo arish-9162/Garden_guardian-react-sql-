@@ -1,0 +1,226 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <%- include('partials/head_includes')%>
+    <style>
+        .plant-item {
+            list-style-type: none; /* removes the bullet */
+            margin-bottom: 10px; /* optional: adds some space between items */
+        }
+
+        .plant-link {
+            font-size: 20px; /* increase font size */
+            text-decoration: none; /* optional: removes underline */
+            color: #333; /* optional: set a custom text color */
+        }
+
+    </style>
+</head>
+
+<body >
+<%- include('partials/header')%>
+
+<main>
+    <!-- breadcrumb area start -->
+    <div class="breadcrumb__area breadcrumb__overlay breadcrumb__height p-relative fix"
+         data-background="/assets/img/breadcrumb/breadcrumb.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-12">
+                    <div class="breadcrumb__content z-index text-center">
+                        <div class="breadcrumb__section-title-box">
+                            <h3 class="breadcrumb__title">Plants</h3>
+                        </div>
+                        <div class="breadcrumb__list">
+                            <span><a href="">Home</a></span>
+                            <span class=""><i>/</i></span>
+                            <span><b>plants</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb area end -->
+
+    <!-- product-area-start -->
+    <div class="tp-product__area fix pt-150 pb-150">
+        <div class="container">
+
+            <div class="row">
+                <div class="col-xl-4 col-lg-4">
+                    <div class="tp-product-sidebar">
+                        <!--sidebar-->
+                        <div class="tp-product-widget mb-30">
+                            <h3 class="sidebar__widget-title mb-20">Search Plants</h3>
+                            <div class="sidebar__widget-content">
+                                <div class="sidebar__search">
+                                    <form >
+                                        <div class="sidebar__search-input-2">
+                                            <input type="text"  id="search_text" placeholder="Search Plants">
+                                            <button type="button" onclick="searchPlants()"><i class="far fa-search"></i></button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- categories -->
+                        <div class="tp-product-widget mb-30">
+                            <h3 class="sidebar__widget-title mb-10">Search By Category</h3>
+                            <div class="tp-product-widget-content">
+                                <div class="tp-product-widget-category" id="category">
+                                    <ul >
+
+                                        <li><a href="#">Plant Pot </a></li>
+                                        <li><a href="#">Hedge Shears </a></li>
+                                        <li><a href="#">Grass Trimmer</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-8 col-lg-8">
+                    <div class="row" id="flowers">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- product-area-end -->
+</main>
+
+<%- include('partials/footer')%>
+<%- include('partials/body_includes')%>
+<script src="/addTocart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function()
+    {
+        ViewPlants(<%- JSON.stringify(records)%>);
+    })
+    async function ViewPlants(records)
+    {
+        fetchCategories();
+        var html=``;
+        for(var x of records)
+        {
+            html+=`<div class="col-xl-4 col-md-6 col-sm-6">
+                           <div class="tp-product-item-2 mb-40">
+                              <div class="tp-product-thumb-2 p-relative z-index-1 fix w-img">
+                                 <a href="">
+                                    <img src="${x.photo}" style="height:200px; width:300px;" alt="">
+                                 </a>
+
+                              </div>
+                              <div class="tp-product-content-2">
+
+                                 <h5 class="tp-product-title-2">
+                                    <a href="">${x.name}</a><br>
+                                    <a href="">Price :- Rs. ${x.price}</a>
+                                 </h5>
+                                 <div class="tp-product-price-wrapper-2 mb-15">
+                                    <span class="tp-product-price-2 new-price">${x.description}</span>
+                                 </div>
+                                 <div class="tp-product-button">
+                                    <a class="tp-btn-price w-100 text-center" href="/fetchplantDetail/${x.id}">
+
+                                       <span>View Details</span>
+                                    </a>
+                                 </div>
+                                <div class="tp-product-button mt-2">
+                                    <a class="tp-btn-price w-100 text-center" onclick="addtoCart(${x.id})">
+
+                                       <span>Add to Cart</span>
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>`
+        }
+        document.getElementById('flowers').innerHTML=html;
+    }
+    async function fetchCategories()
+    {
+        var res=await fetch('/fetchcategories');
+        res=await res.json();
+        var records=res.records;
+        var html=`<li class="plant-item">
+                    <a href="/fetchplants/all" class="plant-link">All</a>
+                    </li>`;
+        for(var x of records)
+        {
+            html+=`<li class="plant-item">
+                    <a href="/fetchplants/${x.id}" class="plant-link">${x.name}</a>
+                    </li>`;
+        }
+        document.getElementById('category').innerHTML=html;
+    }
+    async function searchPlants()
+    {
+        var name=document.getElementById('search_text').value;
+        var res=await fetch('/searchPlant',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({name:name})
+        })
+        res=await res.json();
+        var records=res.records;
+        if(records.length!=0)
+        {
+            ViewPlants(records);
+        }
+        else
+        {
+            name=name.trim();
+            var res=await fetch('/searchProblem',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({issue:name})
+            })
+            res=await res.json();
+            records=res.records;
+            ViewPlantsByProblems(records);
+        }
+
+    }
+    async function ViewPlantsByProblems(records)
+    {
+        fetchCategories();
+        var html=``;
+        for(var x of records)
+        {
+            html+=`<div class="col-xl-4 col-md-6 col-sm-6">
+                           <div class="tp-product-item-2 mb-40">
+                              <div class="tp-product-thumb-2 p-relative z-index-1 fix w-img">
+                                 <a href="">
+                                    <img src="${x.plant.photo}" style="height:200px; width:300px;" alt="">
+                                 </a>
+
+                              </div>
+                              <div class="tp-product-content-2">
+
+                                 <h3 class="tp-product-title-2">
+                                    <a href="">${x.plant.name}</a>
+                                 </h3>
+                                 <div class="tp-product-price-wrapper-2 mb-15">
+                                    <span class="tp-product-price-2 new-price">${x.plant.description}</span>
+                                 </div>
+                                 <div class="tp-product-button">
+                                    <a class="tp-btn-price w-100 text-center" href="/fetchplantDetail/${x.plantId}">
+
+                                       <span>View Details</span>
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>`
+        }
+        document.getElementById('flowers').innerHTML=html;
+    }
+</script>
+</body>
+</html>

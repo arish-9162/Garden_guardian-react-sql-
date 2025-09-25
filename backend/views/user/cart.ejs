@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <%-include('../partials/head_includes')%>
+    <style>
+        .error
+        {
+            color:red;
+        }
+
+    </style>
+</head>
+<body onload="fetchCartData()">
+<%-include('../partials/user_header')%>
+<main>
+    <!-- breadcrumb area start -->
+    <div class="breadcrumb__area breadcrumb__overlay breadcrumb__height p-relative fix"
+         data-background="/assets/img/breadcrumb/breadcrumb.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-12">
+                    <div class="breadcrumb__content z-index text-center">
+                        <div class="breadcrumb__section-title-box">
+                            <h3 class="breadcrumb__title">Cart</h3>
+                        </div>
+                        <div class="breadcrumb__list">
+                            <span><a href="">Home</a></span>
+                            <span class="dvdr"><i>/</i></span>
+                            <span><b>Cart</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb area end -->
+
+    <!-- Cart area start-->
+    <section class="cart-area pt-150 pb-150">
+        <div class="container">
+            <div class="row">
+                <div class="offset-md-3 col-md-6"><h2 id="emptycart" style="text-align: center"></h2></div>
+                <div class="col-12" id="showtable">
+                    <form >
+                        <div class="table-content table-responsive">
+                            <table class="table" >
+                                <thead>
+                                <tr>
+                                    <th class="product-thumbnail">Image</th>
+                                    <th class="cart-product-name">Seed Name</th>
+                                    <th class="product-price">Unit Price</th>
+                                    <th class="product-quantity">Quantity</th>
+                                    <th class="product-subtotal">Total</th>
+                                    <th class="product-remove">Remove</th>
+                                </tr>
+                                </thead>
+                                <tbody id="viewCart">
+                                <tr>
+                                    <td class="product-thumbnail"><a href="shop-details.html"><img
+                                                    src="/assets/img/product/product-details-sm-2.jpg" alt=""></a></td>
+                                    <td class="product-name"><a href="">Turn Mower</a>
+                                    </td>
+                                    <td class="product-price"><span class="amount">$130.00</span></td>
+                                    <td class="product-quantity text-center">
+                                        <div class="tp-shop-quantity">
+                                            <div class="tp-quantity p-relative">
+                                                <div class="qty_button cart-minus tp-cart-minus"><i class="fal fa-minus"></i>
+                                                </div>
+                                                <input type="text" value="1">
+                                                <div class="qty_button cart-plus tp-cart-plus"><i class="fal fa-plus"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="product-subtotal"><span class="amount">$130.00</span></td>
+                                    <td class="product-remove"><a href="#"><i class="fa fa-times"></i></a></td>
+                                </tr>
+                                <tr>
+                                    <td class="product-thumbnail"><a href="shop-details.html"><img
+                                                    src="assets/img/product/product-details-sm-3.jpg" alt=""></a></td>
+                                    <td class="product-name"><a href="shop-details.html">Hands Gloves</a>
+                                    </td>
+                                    <td class="product-price"><span class="amount">$69.50</span></td>
+                                    <td class="product-quantity text-center">
+                                        <div class="tp-shop-quantity">
+                                            <div class="tp-quantity p-relative">
+                                                <div class="qty_button cart-minus tp-cart-minus"><i class="fal fa-minus"></i>
+                                                </div>
+                                                <input type="text" value="1">
+                                                <div class="qty_button cart-plus tp-cart-plus"><i class="fal fa-plus"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="product-subtotal"><span class="amount">$120.50</span></td>
+                                    <td class="product-remove"><a href="#"><i class="fa fa-times"></i></a></td>
+                                </tr>
+                                <tr>
+                                    <td class="product-thumbnail"><a href="shop-details.html"><img
+                                                    src="assets/img/product/product-details-sm-1.jpg" alt=""></a></td>
+                                    <td class="product-name"><a href="shop-details.html">Custom Pot</a>
+                                    </td>
+                                    <td class="product-price"><span class="amount">$36</span></td>
+                                    <td class="product-quantity text-center">
+                                        <div class="tp-shop-quantity">
+                                            <div class="tp-quantity p-relative">
+                                                <div class="qty_button cart-minus tp-cart-minus"><i class="fal fa-minus"></i>
+                                                </div>
+                                                <input type="text" value="1">
+                                                <div class="qty_button cart-plus tp-cart-plus"><i class="fal fa-plus"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="product-subtotal"><span class="amount">$120.50</span></td>
+                                    <td class="product-remove"><a href="#"><i class="fa fa-times"></i></a></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row">
+
+                        </div>
+                        <div class="row justify-content-end">
+                            <div class="col-xl-5 col-lg-5 col-md-7">
+                                <div class="cart-page-total">
+                                    <h2>Cart totals</h2>
+                                    <ul class="mb-20">
+                                        <li>Subtotal ₹<span id="subtotal"></span></li>
+                                        <li>Shipping ₹<span >50</span></li>
+                                        <li>Total ₹<span id="total"></span></li>
+                                    </ul>
+                                    <a class="tp-btn-theme text-center w-100" href="/user/checkout"><span>Proceed to
+                                    checkout</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Cart area end-->
+</main>
+<%-include('../partials/footer')%>
+<%-include('../partials/body_includes')%>
+<script>
+    async function fetchCartData()
+    {
+        var res=await fetch('/user/readcartdata');
+        res=await res.json();
+        var html=``;
+        var records=res.result;
+         // console.log(records);
+        if(records.length==0)
+        {
+            document.getElementById("showtable").style.visibility="hidden";
+            document.getElementById("emptycart").innerText="CART IS EMPTY";
+        }
+        else
+        {
+            var totalbill = 0;
+            for (var x of records)
+            {
+                totalbill += x.plant.price*x.quantity;
+                var amount=x.plant.price*x.quantity;
+                html += `<tr>
+                                    <td class="product-thumbnail"><a href=""><img
+                                                    src="${x.plant.photo}" alt=""></a></td>
+                                    <td class="product-name"><a href="">${x.plant.name}</a>
+                                    </td>
+                                    <td class="product-price"><span class="amount"> ₹${x.plant.price}</span></td>
+                                    <td class="product-quantity text-center">
+                                        <div class="tp-shop-quantity">
+                                            <div class="tp-quantity p-relative">
+                                                <button type="button" class="qty_button cart-minus tp-cart-minus" onclick='updateQuantity("minus",${x.id})'><i class="fal fa-minus"></i>
+                                                </button>
+                                                <input type="text" value="${x.quantity}" id="quantity">
+                                                <button type="button" class="qty_button cart-plus tp-cart-plus" onclick='updateQuantity("plus",${x.id})'><i class="fal fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="product-subtotal">₹<span class="amount">${amount}</span></td>
+                                    <td class="product-remove"><a onclick="deleteCartProduct(${x.plantId})"><i class="fa fa-times"></i></a></td>
+                                </tr>`;
+            }
+
+            document.getElementById('viewCart').innerHTML = html;
+            document.getElementById('subtotal').innerHTML=totalbill;
+            document.getElementById('total').innerHTML=(totalbill+50);
+
+        }
+
+    }
+    async function updateQuantity(action,id)
+    {
+        var quantity=document.getElementById("quantity").value;
+        if(action=='plus' && quantity<5)
+        {
+            quantity++;
+        }
+        else if(action=='minus' && quantity>1)
+        {
+            quantity--;
+        }
+        var res=await fetch('/user/updateQuantity/'+id,{method:'PUT',
+        headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({quantity:quantity})
+        });
+        res=await res.json();
+        fetchCartData();
+    }
+    async function deleteCartProduct(id)
+    {
+        try {
+            //agar hum method type nahi denge to get se delete hoga
+            var res = await fetch("/user/delete_cart_item/"+id,{method:'DELETE'});
+            res = await res.json();
+            if(res.error)
+            {
+                Qual.errordb("Error",res.message);
+            }
+            else
+            {
+                Qual.successdb("Success",res.message);
+                fetchCartData();
+            }
+        }
+        catch (e)
+        {
+            console.log(e.message);
+        }
+    }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.bannerImg {
+    height: 600px;
+}
+a{
+    text-decoration: none !important;
+}
+h4 a{
+    text-decoration: none !important;
+    color:white !important ;
+}
+.tp-footer-widget-list li a{
+    text-decoration: none !important;
+    color:white !important ;
+}
+.text-anim-2{
+    color:black !important;
+}
+.text-anim
+{
+    color: white !important;
+}
+
+footer
+{
+    background-color: darkgray !important;
+}

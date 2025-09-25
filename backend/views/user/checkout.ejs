@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <%-include('../partials/head_includes')%>
+    <style>
+        .error
+        {
+            color:red;
+        }
+
+    </style>
+</head>
+<body onload="fetchdata()">
+<%-include('../partials/user_header')%>
+<main>
+    <!-- breadcrumb area start -->
+    <div class="breadcrumb__area breadcrumb__overlay breadcrumb__height p-relative fix"
+         data-background="/assets/img/breadcrumb/breadcrumb.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-12">
+                    <div class="breadcrumb__content z-index text-center">
+                        <div class="breadcrumb__section-title-box">
+                            <h3 class="breadcrumb__title">Checkout</h3>
+                        </div>
+                        <div class="breadcrumb__list">
+                            <span><a href="index.html">Home</a></span>
+                            <span class="dvdr"><i>/</i></span>
+                            <span><b>Checkout</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb area end -->
+
+    <!-- checkout area start -->
+
+    <section class="tp-checkout-area pb-150 pt-150">
+        <div class="container">
+            <div class="row justify-content-center">
+                <form id="checkout" class="col-lg-8">
+
+                        <div class="tp-checkout-bill-inner">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="tp-checkout-input">
+                                        <label>First Name <span>*</span></label>
+                                        <input type="text" id="first_name" name="first_name" placeholder="First Name" required readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tp-checkout-input">
+                                        <label>Last Name <span>*</span></label>
+                                        <input type="text" id="last_name" name="last_name" placeholder="Last Name" required readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="tp-checkout-input">
+                                        <label>Email address <span>*</span></label>
+                                        <input type="email" id="email" name="email" placeholder="Email" required readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="tp-checkout-input">
+                                        <label>Phone <span>*</span></label>
+                                        <input type="text" id="mobile" name="mobile" placeholder="Phone" required readonly>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="tp-checkout-input">
+                                        <label>Total Amount Rs.<span>*</span></label>
+                                        <input type="number" id="amount" name="amount" placeholder="Total Amount" required readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="tp-checkout-input">
+                                        <label>Address <span>*</span></label>
+                                        <textarea id="address" name="address" required placeholder="Enter Address"></textarea>
+                                    </div>
+                                </div>
+                                <div class="tp-checkout-place">
+                                    <div class="tp-checkout-btn-wrapper">
+                                        <button type="button" class="tp-btn-theme text-center w-100" onclick="PayNow()"><span>Place Order</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                </form>
+
+            </div>
+        </div>
+    </section>
+    <!-- checkout area end -->
+</main>
+<%-include('../partials/footer')%>
+<%-include('../partials/body_includes')%>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    async function checkout()
+    {
+        if($('#checkout').valid())
+        {
+            const first_name = document.getElementById('first_name').value.trim();
+            const last_name = document.getElementById('last_name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const payment_mode = 'online';
+            const total_amount = parseFloat(document.getElementById('amount').value);
+            const transaction_id = "345u9gsdfkngdvdlgld";
+            const address = document.getElementById('address').value.trim();
+
+            var res2=await fetch('/user/order',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({
+                    total_amount:total_amount,
+                    first_name:first_name,
+                    last_name:last_name,
+                    mobile:mobile,
+                    payment_mode:payment_mode,
+                    email:email,
+                    transaction_id:transaction_id,
+                    address:address
+                })
+            })
+            res2=await res2.json();
+            if(res2.error)
+            {
+                Qual.errordb("Error", res2.message);
+            }
+            else
+            {
+                var res3=await fetch('/user/viewOrders');
+                res3=await res3.json();
+                var length=res3.length;
+                var records=res3.records;
+                var orderId=res3.records[records.length-1].id;
+                var res4=await fetch('/user/readcartdata');
+                res4=await res4.json();
+                //fill product values in order table
+                for(var x of res4.result)
+                {
+                    var res5=await fetch('/user/order_details',{
+                        method:'POST',
+                        headers:{'Content-Type':'application/json'},
+                        body: JSON.stringify({
+                            orderId:orderId,
+                            plantId:x.plantId,
+                            price:(x.plant.price*x.quantity),
+                        })
+                    })
+                    res5=await res5.json();
+                    if(res5.error)
+                    {
+                        break;
+                    }
+                }
+                if(res5.error)
+                {
+                    Qual.errordb("Error", res5.message);
+                }
+                else
+                {
+                    //empty cart data
+                    var res6=await fetch('/user/emptycart',{method:'DELETE'});
+                    res6=await res6.json();
+                    if(res6.error)
+                    {
+                        Qual.errordb("Error", res6.message);
+                    }
+                    else
+                    {
+                      thankyou();
+
+                    }
+                }
+            }
+
+
+        }
+    }
+    function thankyou()
+    {
+        window.location.href='/user/thankyou';
+    }
+    async function fetchdata()
+    {
+        var res=await fetch('/user/showProfile');
+        res=await res.json();
+        var record=res.records[0];
+        // console.log(record);
+        document.getElementById('first_name').value=record.first_name;
+        document.getElementById("last_name").value=record.last_name;
+        document.getElementById("email").value=record.email;
+        document.getElementById("mobile").value=record.mobile;
+        var res=await fetch('/user/readcartdata');
+        res=await res.json();
+        var records=res.result;
+        var total_amount=50;
+        for(var x of records)
+        {
+            total_amount+=(x.plant.price*x.quantity);
+        }
+        document.getElementById('amount').value=total_amount;
+    }
+    const PayNow = () =>
+    {
+
+        // console.log(amount);
+            var amount = document.getElementById('amount').value;
+
+            let options = {
+                key: "rzp_test_dRWiKHS7zr2Gki",
+                amount: amount * 100,
+                name: "Garden Guardian",
+                description: "Payment Gateway",
+                image:
+                    "https://cdn3.vectorstock.com/i/1000x1000/98/22/logo-for-grocery-store-vector-21609822.jpg",
+                handler: function (response) {
+                    checkout();
+                },
+                prefill: {
+                    name: "",
+                    email: "",
+                },
+                notes: {
+                    address: "",
+                },
+                theme: {
+                    color: "#942436",
+                },
+            };
+
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+
+    }
+
+</script>
+</body>
+</html>

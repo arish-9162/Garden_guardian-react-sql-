@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <%-include('../partials/head_includes')%>
+    <style>
+        .error
+        {
+            color:red;
+        }
+        /* Input Field Style */
+        .input-style {
+            border: 2px solid #4CAF50 !important;
+            padding: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0px 0px 10px rgba(76, 175, 80, 0.2);
+        }
+
+        /* Input Hover & Focus Effects */
+        .input-style:hover {
+            border-color: #388E3C;
+            box-shadow: 0px 0px 12px rgba(46, 125, 50, 0.5);
+        }
+
+        .input-style:focus {
+            outline: none;
+            border: 2px solid #2E7D32;
+            box-shadow: 0px 0px 15px rgba(46, 125, 50, 0.7);
+        }
+
+        /* Submit Button Style */
+        .submit-btn {
+            background: linear-gradient(to right, #4CAF50, #388E3C);
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 14px;
+            transition: 0.3s ease-in-out;
+            box-shadow: 0px 0px 20px rgba(76, 175, 80, 0.5);
+            border: none;
+        }
+
+        /* Submit Button Hover Effect */
+        .submit-btn:hover {
+            background: linear-gradient(to right, #388E3C, #2E7D32);
+            box-shadow: 0px 0px 25px rgba(76, 175, 80, 0.7);
+            transform: scale(1.05);
+        }
+        #description {
+            min-height: 150px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body onload="fetchPlants()">
+<%-include('../partials/admin_header')%>
+<main >
+    <!--add care_instruction-->
+    <div class="container mb-5 d-flex justify-content-center" style="margin-top: 50px;">
+        <div class="card col-md-6 p-5 shadow-lg"
+             style="background-color: white; color: black; border-radius: 20px; border: 3px solid #4CAF50;
+                box-shadow: 0px 0px 20px rgba(76, 175, 80, 0.3);">
+
+
+
+            <div class="container mt-5">
+                <div class="shadow-lg p-4">
+                    <h2 class="text-center mb-4"  style="color: #4CAF50; font-weight: bold; text-shadow: 1px 1px 8px rgba(76, 175, 80, 0.7);">Manage Problems</h2>
+                    <form id="addproblem">
+
+                        <div class="mb-3">
+                            <label for="plantId" class="form-label">Plant</label>
+                            <select class="w-100 input-style" id="plantId" name="plantId" required>
+
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="issue" class="form-label">Issue</label>
+                            <select class="w-100 input-style" id="issue" name="issue" required>
+                                <option value="">-- Select an Issue --</option>
+                                <option value="Yellowing leaves">Yellowing leaves</option>
+                                <option value="Wilting">Wilting</option>
+                                <option value="Brown leaf tips">Brown leaf tips</option>
+                                <option value="Dropping leaves">Dropping leaves</option>
+                                <option value="Stunted growth">Stunted growth</option>
+                                <option value="Root rot">Root rot</option>
+                                <option value="Leaf spots">Leaf spots</option>
+                                <option value="Pests (aphids, mealybugs, etc.)">Pests (aphids, mealybugs, etc.)</option>
+                                <option value="Mold or mildew">Mold or mildew</option>
+                                <option value="Leggy or stretched growth">Leggy or stretched growth</option>
+                                <option value="Discolored leaves">Discolored leaves</option>
+                                <option value="Dry, crispy leaves">Dry, crispy leaves</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea id="description" name="description" row="6" cols="30" class="input-style" required>
+
+                            </textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="solution" class="form-label">Solution of Problem</label>
+                            <input type="text" class="input-style" id="solution" name="solution" required>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="button"
+                                    class="btn mt-4 w-50 rounded-5 submit-btn" onclick="addProblem()">
+                                Submit 🌱
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--view plant-->
+    <div class="container mt-3 mb-3 input-style">
+        <table class="table table-striped table-bordered table-hover">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>PLANT NAME</th>
+                <th>ISSUE</th>
+                <th>DESCRIPTION</th>
+                <th>SOLUTION</th>
+                <th>DELETE</th>
+            </tr>
+            </thead>
+            <tbody id="table-body">
+
+            </tbody>
+        </table>
+    </div>
+
+</main>
+<%-include('../partials/footer')%>
+<%-include('../partials/body_includes2')%>
+<script>
+    async function fetchPlants()
+    {
+        viewProblems();
+        var res=await fetch('/admin/viewplant');
+        res=await res.json();
+        var records=res.records;
+        // console.log(records);
+        var html=`<option value=''>Select Plant</option>`;
+        for(var x of records)
+        {
+
+            html+=`<option value='${x.id}'>${x.name}</option>`;
+        }
+        // console.log(html);
+        document.getElementById('plantId').innerHTML=html;
+    }
+    async function addProblem()
+    {
+        if($('#addproblem').valid())
+        {
+            // Get form field values
+            const plantId = document.getElementById('plantId').value;
+            const issue = document.getElementById('issue').value;
+            const description = document.getElementById('description').value;
+            const solution = document.getElementById('solution').value;
+
+            var res=await fetch('/admin/addProblem',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({
+                    plantId:plantId,
+                    issue:issue,
+                    description:description,
+                    solution:solution
+                })
+            });
+            res=await res.json();
+            if(res.error)
+            {
+                Qual.errordb("Error",res.message);
+            }
+            else
+            {
+                Qual.successdb("Success",res.message);
+                document.getElementById('addproblem').reset();
+                viewProblems();
+            }
+
+
+        }
+    }
+    async function viewProblems()
+    {
+        var res=await fetch('/admin/viewProblem');
+        res=await res.json();
+        var records=res.records;
+        var html=``;
+        for(var x of records)
+        {
+            html+=`<tr>
+                    <td>${x.id}</td>
+                    <td>${x.plant.name}</td>
+                    <td>${x.issue}</td>
+                    <td>${x.description}</td>
+                    <td>${x.solution}</td>
+                    <td><button type='button' class='btn btn-danger' onclick='deleteProblem(${x.id})'>Delete</button></td>
+                    </tr>`;
+
+        }
+        document.getElementById("table-body").innerHTML=html;
+    }
+    async function deleteProblem(id)
+    {
+        try {
+            //agar hum method type nahi denge to get se delete hoga
+            var res = await fetch("/admin/delete_problem/"+id,{method:'DELETE'});
+            res = await res.json();
+            if(res.error)
+            {
+                Qual.errordb("Error",res.message);
+            }
+            else
+            {
+                Qual.successdb("Success",res.message);
+                viewProblems();
+            }
+        }
+        catch (e)
+        {
+            Qual.errordb("Error",e.message);
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <%-include('../partials/head_includes')%>
+    <style>
+        .error
+        {
+            color:red;
+        }
+
+    </style>
+</head>
+<body onload="viewPlant()">
+<%-include('../partials/admin_header')%>
+<!-- breadcrumb area start -->
+<div class="breadcrumb__area breadcrumb__overlay breadcrumb__height p-relative fix"
+     data-background="/assets/img/breadcrumb/breadcrumb.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-xxl-12">
+                <div class="breadcrumb__content z-index text-center">
+                    <div class="breadcrumb__section-title-box">
+                        <h3 class="breadcrumb__title">Admin Dashboard</h3>
+                    </div>
+                    <div class="breadcrumb__list">
+                        <span><a href="">Home</a></span>
+                        <span class="dvdr"><i>/</i></span>
+                        <span><b>Dashbord</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- breadcrumb area end -->
+
+<main >
+
+
+
+
+
+    <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 50px">
+
+        <div style="background-color: white; border: 2px solid #4caf50; border-radius: 15px; padding: 2rem; width: 250px; text-align: center; box-shadow: 0 4px 8px rgba(0, 128, 0, 0.1); transition: transform 0.2s;">
+            <h2 style="color: #4caf50; margin-bottom: 1rem;">Number of Plants</h2>
+            <p id="plants" style="font-size: 2rem; font-weight: bold; color: #2e7d32;"></p>
+        </div>
+
+        <div style="background-color: white; border: 2px solid #4caf50; border-radius: 15px; padding: 2rem; width: 250px; text-align: center; box-shadow: 0 4px 8px rgba(0, 128, 0, 0.1); transition: transform 0.2s;">
+            <h2 style="color: #4caf50; margin-bottom: 1rem;">Seeds</h2>
+            <p id="seeds" style="font-size: 2rem; font-weight: bold; color: #2e7d32;"></p>
+        </div>
+
+        <div style="background-color: white; border: 2px solid #4caf50; border-radius: 15px; padding: 2rem; width: 250px; text-align: center; box-shadow: 0 4px 8px rgba(0, 128, 0, 0.1); transition: transform 0.2s;">
+            <h2 style="color: #4caf50; margin-bottom: 1rem;">Categories</h2>
+            <p id="category" style="font-size: 2rem; font-weight: bold; color: #2e7d32;"></p>
+        </div>
+
+    </div>
+
+
+</main>
+<%-include('../partials/footer')%>
+<%-include('../partials/body_includes')%>
+
+
+
+
+<script>
+    async function viewPlant()
+    {
+        var res=await fetch('/admin/viewplant');
+        res=await res.json();
+        var records=res.records;
+
+        document.getElementById("plants").innerText=records.length;
+
+
+
+        var res=await fetch('/admin/viewSeeds');
+        res=await res.json();
+        var records=res.records;
+
+        document.getElementById("seeds").innerText=records.length;
+
+
+
+        var res=await fetch('/admin/viewcategory');
+        res=await res.json();
+        var records=res.records;
+
+        document.getElementById("category").innerText=records.length;
+
+
+    }
+</script>
+
+</body>
+</html>

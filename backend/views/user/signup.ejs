@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<%-include('../partials/head_includes')%>
+    <style>
+        .error{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<%-include('../partials/header')%>
+<main>
+    <!-- breadcrumb area start -->
+    <div class="breadcrumb__area breadcrumb__overlay breadcrumb__height p-relative fix"
+         data-background="/assets/img/breadcrumb/breadcrumb.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-12">
+                    <div class="breadcrumb__content z-index text-center">
+                        <div class="breadcrumb__section-title-box">
+                            <h3 class="breadcrumb__title">Sign Up</h3>
+                        </div>
+                        <div class="breadcrumb__list">
+                            <span><a href="index.html">Home</a></span>
+                            <span class="dvdr"><i>/</i></span>
+
+                            <span><b>Sign Up</b></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb area end -->
+    <!-- sign up area start -->
+    <div class="tp-sign-up-area pt-50 pb-50">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-9">
+                    <div class="tp-sign-up-wrapper">
+                        <div class="tp-contact-wrap">
+                            <h4 class="tp-section-title mb-25">Create Your Account</h4>
+                            <form id="adduser">
+                                <div class="row gx-30">
+                                    <div class="col-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="text" name="first_name" id="first_name" required data-msg-required="Please Enter Your First Name"  class="form-control" placeholder="Enter First Name" >
+                                            <span class="tp-contact-icon">
+                                       <svg width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M6.9987 11.6449C10.6142 11.6449 13.6654 12.2324 13.6654 14.4991C13.6654 16.7667 10.5942 17.3333 6.9987 17.3333C3.38401 17.3333 0.332031 16.7458 0.332031 14.4791C0.332031 12.2116 3.40318 11.6449 6.9987 11.6449ZM6.9987 0.666656C9.44795 0.666656 11.4104 2.62834 11.4104 5.07587C11.4104 7.52339 9.44795 9.48591 6.9987 9.48591C4.55028 9.48591 2.58704 7.52339 2.58704 5.07587C2.58704 2.62834 4.55028 0.666656 6.9987 0.666656Z" fill="#578B07" />
+                                        </svg>
+                                    </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="text" name="last_name" id="last_name" required data-msg-required="Please Enter Your Last Name"  class="form-control" placeholder="Enter Last Name" >
+                                            <span class="tp-contact-icon">
+                                       <svg width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M6.9987 11.6449C10.6142 11.6449 13.6654 12.2324 13.6654 14.4991C13.6654 16.7667 10.5942 17.3333 6.9987 17.3333C3.38401 17.3333 0.332031 16.7458 0.332031 14.4791C0.332031 12.2116 3.40318 11.6449 6.9987 11.6449ZM6.9987 0.666656C9.44795 0.666656 11.4104 2.62834 11.4104 5.07587C11.4104 7.52339 9.44795 9.48591 6.9987 9.48591C4.55028 9.48591 2.58704 7.52339 2.58704 5.07587C2.58704 2.62834 4.55028 0.666656 6.9987 0.666656Z" fill="#578B07" />
+                                        </svg>
+                                    </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="email" name="email" id="email2" class="form-control" required data-msg-required="Enter Your Email" placeholder="Enter Email" >
+                                            <span class="tp-contact-icon">
+                                       <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M13.1171 0.5C14.2346 0.5 15.3096 0.941667 16.1005 1.73417C16.8921 2.525 17.3346 3.59167 17.3346 4.70833V11.2917C17.3346 13.6167 15.443 15.5 13.1171 15.5H4.88464C2.5588 15.5 0.667969 13.6167 0.667969 11.2917V4.70833C0.667969 2.38333 2.55047 0.5 4.88464 0.5H13.1171ZM14.0596 4.83333C13.8846 4.82417 13.718 4.88333 13.5921 5L9.83463 8C9.3513 8.40083 8.6588 8.40083 8.16797 8L4.41797 5C4.1588 4.80833 3.80047 4.83333 3.58464 5.05833C3.35964 5.28333 3.33464 5.64167 3.52547 5.89167L3.63464 6L7.4263 8.95833C7.89297 9.325 8.4588 9.525 9.0513 9.525C9.64214 9.525 10.218 9.325 10.6838 8.95833L14.443 5.95L14.5096 5.88333C14.7088 5.64167 14.7088 5.29167 14.5005 5.05C14.3846 4.92583 14.2255 4.85 14.0596 4.83333Z" fill="#578B07" />
+                                        </svg>
+                                    </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="text" name="mobile" id="mobile" required data-msg-required="Please Enter Your Mobile"  class="form-control" placeholder="Enter Mobile" >
+                                            <span class="tp-contact-icon">
+                                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path fill-rule="evenodd" clip-rule="evenodd" d="M7.60848 8.39367C10.9327 11.717 11.6868 7.87227 13.8034 9.98735C15.8439 12.0273 17.0167 12.436 14.4314 15.0206C14.1076 15.2809 12.05 18.4119 4.8192 11.1831C-2.41253 3.95334 0.716685 1.89371 0.977006 1.56997C3.56859 -1.02179 3.97025 0.157829 6.01077 2.19778C8.12733 4.31376 4.28425 5.07035 7.60848 8.39367Z" fill="#578B07" />
+                                        </svg>
+                                    </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="password" name="password" id="password" class="form-control" required data-msg-required="Enter Your Password" placeholder="Enter Password" >
+                                            <span class="tp-contact-icon">
+                                       <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M7.9886 0.666687C10.5459 0.666687 12.6036 2.67901 12.6036 5.16336V6.44114C14.0389 6.88915 15.0846 8.18847 15.0846 9.74036V13.8544C15.0846 15.7757 13.4918 17.3334 11.5282 17.3334H4.4753C2.51077 17.3334 0.917969 15.7757 0.917969 13.8544V9.74036C0.917969 8.18847 1.96459 6.88915 3.39904 6.44114V5.16336C3.40751 2.67901 5.46519 0.666687 7.9886 0.666687ZM7.99707 10.1536C7.59061 10.1536 7.26037 10.4766 7.26037 10.874V12.7125C7.26037 13.1182 7.59061 13.4412 7.99707 13.4412C8.41199 13.4412 8.74224 13.1182 8.74224 12.7125V10.874C8.74224 10.4766 8.41199 10.1536 7.99707 10.1536ZM8.00554 2.11589C6.28657 2.11589 4.88938 3.474 4.88091 5.1468V6.26144H11.1217V5.16336C11.1217 3.48228 9.7245 2.11589 8.00554 2.11589Z" fill="#578B07" />
+                                       </svg>
+                                    </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mb-25">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="password" name="confirm_password" id="confirm_password" class="form-control" data-rule-equalTo="#password" required data-msg-required="Enter Confirm Password" placeholder="Enter Confirm Password" >
+                                            <span class="tp-contact-icon">
+                                       <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M7.9886 0.666687C10.5459 0.666687 12.6036 2.67901 12.6036 5.16336V6.44114C14.0389 6.88915 15.0846 8.18847 15.0846 9.74036V13.8544C15.0846 15.7757 13.4918 17.3334 11.5282 17.3334H4.4753C2.51077 17.3334 0.917969 15.7757 0.917969 13.8544V9.74036C0.917969 8.18847 1.96459 6.88915 3.39904 6.44114V5.16336C3.40751 2.67901 5.46519 0.666687 7.9886 0.666687ZM7.99707 10.1536C7.59061 10.1536 7.26037 10.4766 7.26037 10.874V12.7125C7.26037 13.1182 7.59061 13.4412 7.99707 13.4412C8.41199 13.4412 8.74224 13.1182 8.74224 12.7125V10.874C8.74224 10.4766 8.41199 10.1536 7.99707 10.1536ZM8.00554 2.11589C6.28657 2.11589 4.88938 3.474 4.88091 5.1468V6.26144H11.1217V5.16336C11.1217 3.48228 9.7245 2.11589 8.00554 2.11589Z" fill="#578B07" />
+                                       </svg>
+                                    </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <select name="gender" id="gender" class="w-100 " required data-msg-required="Select Your Gender">
+                                                <option value="">Select Gender</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="file" name="photo" id="photo" required class="form-control">
+
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="text" name="city" id="city" required data-msg-required="Please Enter Your City" class="form-control" placeholder="Enter Your City">
+                                            <span class="tp-contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#578B07"/>
+            </svg>
+        </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-20">
+                                        <div class="tp-contact-input-box p-relative">
+                                            <input type="text" name="address" id="address" required data-msg-required="Please Enter Your Address"  class="form-control" placeholder="Enter your Address" >
+                                            <span class="tp-contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#578B07"/>
+            </svg>
+        </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <button class="tp-btn-theme w-100" type="button" onclick="addUser()"><span>Submit Now</span></button>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- sign up area end -->
+</main>
+<%-include('../partials/footer')%>
+<%-include('../partials/body_includes')%>
+<script>
+    async function addUser()
+    {
+        if($("#adduser").valid()) // t/f
+        {
+            var first_name=document.getElementById("first_name").value;
+            var last_name=document.getElementById("last_name").value;
+            var email=document.getElementById("email2").value;
+            var password=document.getElementById("password").value;
+            var mobile=document.getElementById("mobile").value;
+            var gender=document.getElementById("gender").value;
+            var photo=document.getElementById("photo").files[0];
+            var address=document.getElementById("address").value;
+            var city=document.getElementById("city").value;
+
+            var formData = new FormData();
+            formData.append('first_name',first_name);
+            formData.append('last_name',last_name);
+            formData.append('email',email);
+            formData.append('password',password);
+            formData.append('mobile',mobile);
+            formData.append('gender',gender);
+            formData.append('photo',photo);
+            formData.append('address',address);
+            formData.append('city',city);
+
+            var res=await fetch("/user/register",
+                {
+                    method:"POST",
+                    body:formData
+                });
+
+            res=await res.json();
+            console.log(res); // object {error:t/f ,message:" "}
+            if(res.error)
+            {
+                Qual.errordb("Error",res.message);
+            }
+            else
+            {
+
+                Qual.successdb("Success",res.message);
+                document.getElementById("adduser").reset();
+                setTimeout((c)=>
+                {
+                    window.location.href='/user/login';
+                },1000);
+            }
+
+        }
+
+    }
+</script>
+</body>
+</html>
